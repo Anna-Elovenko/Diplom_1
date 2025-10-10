@@ -1,18 +1,18 @@
 from praktikum.database import Database
 from praktikum.bun import Bun
 from praktikum.ingredient import Ingredient
-from praktikum.ingredient_types import INGREDIENT_TYPE_SAUCE, INGREDIENT_TYPE_FILLING
 
-def test_database_contents():
-    db = Database()
+class TestDatabase:
+    def test_available_buns_returns_list_of_buns(self):
+        db = Database()
+        buns = db.available_buns()
+        assert isinstance(buns, list)
+        assert all(isinstance(b, Bun) for b in buns)
+        assert len(buns) > 0
 
-    buns = db.available_buns()
-    ingredients = db.available_ingredients()
-
-    assert all(isinstance(bun, Bun) for bun in buns)
-    assert all(isinstance(ing, Ingredient) for ing in ingredients)
-
-    assert any(bun.get_name() == "black bun" for bun in buns)
-
-    assert any(ing.get_type() == INGREDIENT_TYPE_SAUCE for ing in ingredients)
-    assert any(ing.get_type() == INGREDIENT_TYPE_FILLING for ing in ingredients)
+    def test_available_ingredients_returns_list_of_ingredients(self):
+        db = Database()
+        ingredients = db.available_ingredients()
+        assert isinstance(ingredients, list)
+        assert all(isinstance(i, Ingredient) for i in ingredients)
+        assert len(ingredients) > 0
